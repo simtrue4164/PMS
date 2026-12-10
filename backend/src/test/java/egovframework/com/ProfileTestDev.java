@@ -31,7 +31,7 @@ public class ProfileTestDev {
 
     @Test
     void propertyTest() {
-        Assertions.assertThat(dbType).isEqualTo("hsql");
+        Assertions.assertThat(dbType).isEqualTo("postgres");
         Assertions.assertThat(osType).isEqualTo("WINDOWS");
         Assertions.assertThat(maxHistory).isEqualTo("2");
     }

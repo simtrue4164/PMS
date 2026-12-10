@@ -30,7 +30,7 @@ public class ProfileTestProd {
     String maxHistory;
     @Test
     void propertyTest() {
-        Assertions.assertThat(dbType).isEqualTo("hsql");
+        Assertions.assertThat(dbType).isEqualTo("postgres");
         Assertions.assertThat(osType).isEqualTo("LINUX");
         Assertions.assertThat(maxHistory).isEqualTo("90");
     }
