@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-moss: #e6eddd;
+  --color-paper: #fafcf6;
+  --color-ink: #1b2a1f;
+  --color-leaf: #2e6b45;
+  --color-bark: #6b4f3a;
+  --color-bud: #e8b93c;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-display: var(--font-hahmlet), serif;
+}
+
+body {
+  background: var(--color-moss);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>심진용 | 자기소개</title>
+  <meta name="description" content="낚시, 캠핑, 여행, 커피를 좋아하는 심진용의 자기소개 페이지">
+
+  <!-- Pretendard: Google Fonts에 등록되어 있지 않아 공식 배포 CDN(jsDelivr)에서 로드 -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
+  <style>
+    :root {
+      --bg-from: #F8FAFC;
+      --bg-to: #E0F2FE;
+      --accent: #0EA5E9;
+      --accent-dark: #0284C7;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --card-bg: rgba(255, 255, 255, 0.65);
+      --card-border: rgba(255, 255, 255, 0.8);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      height: 100%;
+    }
+
+    body {
+      min-height: 100%;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--text);
+      background: linear-gradient(160deg, var(--bg-from) 0%, var(--bg-to) 100%) fixed;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+
+    .dots {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      animation: dot-float ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes dot-float {
+      from {
+        transform: translate(0, 0);
+      }
+
+      to {
+        transform: translate(var(--dx), var(--dy));
+      }
+    }
+
+    @keyframes tag-rise {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 400px;
+      padding: 48px 40px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      backdrop-filter: blur(20px) saturate(160%);
+      box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 12px 32px rgba(14, 165, 233, 0.10);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 2px 4px rgba(15, 23, 42, 0.05),
+        0 24px 48px rgba(14, 165, 233, 0.18);
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38BDF8 0%, var(--accent) 100%);
+      color: #fff;
+      font-size: 34px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+      user-select: none;
+    }
+
+    .name {
+      margin-top: 24px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .bio {
+      margin-top: 10px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .tags {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .tag {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.10);
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.4;
+      cursor: default;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tag:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .card:hover .tag {
+      animation: tag-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .card:hover .tag:nth-child(1) { animation-delay: 0.05s; }
+    .card:hover .tag:nth-child(2) { animation-delay: 0.13s; }
+    .card:hover .tag:nth-child(3) { animation-delay: 0.21s; }
+    .card:hover .tag:nth-child(4) { animation-delay: 0.29s; }
+
+    .links {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      background: var(--text);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .link-btn:hover {
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .link-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .link-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 16px;
+      }
+
+      .card {
+        padding: 36px 24px 32px;
+        border-radius: 20px;
+      }
+
+      .avatar {
+        width: 76px;
+        height: 76px;
+        font-size: 29px;
+      }
+
+      .name {
+        margin-top: 20px;
+        font-size: 24px;
+      }
+
+      .bio {
+        font-size: 15px;
+      }
+
+      .tag {
+        font-size: 13px;
+        padding: 6px 12px;
+      }
+
+      .links {
+        margin-top: 28px;
+        width: 100%;
+      }
+
+      .link-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card,
+      .tag,
+      .link-btn {
+        transition: none;
+      }
+
+      .card:hover,
+      .link-btn:hover {
+        transform: none;
+      }
+
+      .dot,
+      .card:hover .tag {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+
+  <main class="card">
+    <div class="avatar" aria-hidden="true">심</div>
+
+    <h1 class="name">심진용</h1>
+    <p class="bio">낚시, 캠핑, 여행, 커피를 좋아합니다</p>
+
+    <div class="tags" aria-label="관심 태그">
+      <span class="tag">낚시</span>
+      <span class="tag">캠핑</span>
+      <span class="tag">여행</span>
+      <span class="tag">커피</span>
+    </div>
+
+    <nav class="links" aria-label="소셜 링크">
+      <a class="link-btn" href="https://github.com/simtrue4164" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+    </nav>
+  </main>
+
+  <script>
+    var DOT_COUNT = 30;
+    var DOT_COLORS = ["14, 165, 233", "56, 189, 248", "2, 132, 199"];
+
+    function randomBetween(min, max) {
+      return min + Math.random() * (max - min);
+    }
+
+    function createDot() {
+      var dot = document.createElement("span");
+      var size = randomBetween(4, 10);
+      var color = DOT_COLORS[Math.floor(Math.random() * DOT_COLORS.length)];
+      var duration = randomBetween(14, 30);
+
+      dot.className = "dot";
+      dot.style.width = size + "px";
+      dot.style.height = size + "px";
+      dot.style.left = randomBetween(0, 100) + "%";
+      dot.style.top = randomBetween(0, 100) + "%";
+      dot.style.background = "rgba(" + color + ", " + randomBetween(0.15, 0.45).toFixed(2) + ")";
+      dot.style.setProperty("--dx", randomBetween(-70, 70).toFixed(0) + "px");
+      dot.style.setProperty("--dy", randomBetween(-70, 70).toFixed(0) + "px");
+      dot.style.animationDuration = duration.toFixed(1) + "s";
+      dot.style.animationDelay = (-randomBetween(0, duration)).toFixed(1) + "s";
+
+      return dot;
+    }
+
+    function renderDots() {
+      var container = document.getElementById("dots");
+      var fragment = document.createDocumentFragment();
+
+      for (var i = 0; i < DOT_COUNT; i += 1) {
+        fragment.appendChild(createDot());
+      }
+
+      container.appendChild(fragment);
+    }
+
+    renderDots();
+  </script>
+</body>
+</html>

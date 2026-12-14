@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="새싹 그림">
+  <rect width="240" height="240" fill="#fafcf6"/>
+  <path d="M120 196V112" stroke="#6b4f3a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M120 132C120 92 92 70 54 70c0 40 28 62 66 62Z" fill="#2e6b45"/>
+  <path d="M120 112c0-34 24-54 58-54 0 34-24 54-58 54Z" fill="#4f9366"/>
+  <path d="M84 196h72" stroke="#6b4f3a" stroke-width="8" stroke-linecap="round"/>
+</svg>
