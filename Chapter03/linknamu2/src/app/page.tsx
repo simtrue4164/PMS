@@ -9,20 +9,20 @@ const profile = {
 };
 
 const links = [
-  { id: "github", title: "깃허브", url: "https://github.com/" },
-  { id: "blog", title: "블로그", url: "https://example.com/blog" },
-  { id: "instagram", title: "인스타그램", url: "https://www.instagram.com/" },
+  { id: "github", title: "🐙 깃허브", url: "https://github.com/simtrue4164" },
+  { id: "blog", title: "📝 블로그", url: "https://blog.naver.com/simtrue_" },
+  { id: "instagram", title: "📷 인스타그램", url: "https://www.instagram.com/simtrue_/" },
 ];
 
 export default function HomePage() {
   return (
-    <main className="mx-auto w-full max-w-md px-6 py-12 sm:py-20">
+    <main className="mx-auto w-full max-w-md px-7 py-16 sm:px-8 sm:py-24">
       <ProfileHeader
         name={profile.name}
         bio={profile.bio}
         photo={profile.photo}
       />
-      <ul className="mt-10 flex flex-col gap-6">
+      <ul className="mt-12 flex flex-col gap-6">
         {links.map(function renderLink(link) {
           return (
             <li key={link.id}>

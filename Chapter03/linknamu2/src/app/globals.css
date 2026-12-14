@@ -1,26 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream: #fff6ec;
+  --apricot: #fcdcc3;
+  --rose: #f7c9c4;
+  --honey: #fbe3a8;
+  --ink: #3a2a25;
+  --ink-soft: #7a6259;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--cream);
+  --color-apricot: var(--apricot);
+  --color-rose: var(--rose);
+  --color-honey: var(--honey);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --font-sans: var(--font-pretendard), "Apple SD Gothic Neo", "Malgun Gothic",
+    system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--cream);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  /* 따뜻한 톤의 부드러운 그라데이션. 유리 카드 뒤로 색이 비치도록 빛 번짐을 두 군데 얹는다. */
+  background:
+    radial-gradient(60% 45% at 12% 8%, var(--honey) 0%, transparent 70%),
+    radial-gradient(65% 50% at 92% 88%, var(--rose) 0%, transparent 70%),
+    linear-gradient(160deg, var(--cream) 0%, var(--apricot) 100%);
+  background-attachment: fixed;
 }
