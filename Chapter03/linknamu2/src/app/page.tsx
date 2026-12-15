@@ -1,18 +1,13 @@
-import { LinkCard } from "@/components/LinkCard";
+import { LinkList } from "@/components/LinkList";
 import { ProfileHeader } from "@/components/ProfileHeader";
+import { links } from "@/data/links";
 
-// 더미 데이터입니다. 실제 이름, 소개, 사진, 링크 주소로 바꿔 주세요.
+// 이름, 소개, 사진은 아직 더미입니다. 링크 목록은 src/data/links.ts에 있습니다.
 const profile = {
-  name: "심진용",
+  name: "심토끼",
   bio: "개발꿈나무",
   photo: "/profile.svg",
 };
-
-const links = [
-  { id: "github", title: "🐙 깃허브", url: "https://github.com/simtrue4164" },
-  { id: "blog", title: "📝 블로그", url: "https://blog.naver.com/simtrue_" },
-  { id: "instagram", title: "📷 인스타그램", url: "https://www.instagram.com/simtrue_/" },
-];
 
 export default function HomePage() {
   return (
@@ -22,15 +17,7 @@ export default function HomePage() {
         bio={profile.bio}
         photo={profile.photo}
       />
-      <ul className="mt-12 flex flex-col gap-6">
-        {links.map(function renderLink(link) {
-          return (
-            <li key={link.id}>
-              <LinkCard title={link.title} url={link.url} />
-            </li>
-          );
-        })}
-      </ul>
+      <LinkList links={links} />
     </main>
   );
 }
